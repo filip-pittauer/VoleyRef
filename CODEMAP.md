@@ -7,7 +7,7 @@ Pravidla projektu a postup práce jsou v [CLAUDE.md](CLAUDE.md); tady je jen „
 > RPC funkce nebo tabulky uprav i tuto mapu (ve stejném commitu).
 > Čísla řádků sem záměrně nepíšeme – rychle zastarávají.
 
-Stav: 23. 10. 2026 (vzhled „Svaz“, úplná pravidla, gesta rozhodčích, trenažér postavení, zkouška).
+Stav: 23. 10. 2026, vzhled „Aréna“ od 4. 12. 2026 ( úplná pravidla, gesta rozhodčích, trenažér postavení, zkouška).
 
 ---
 

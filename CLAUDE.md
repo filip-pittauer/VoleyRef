@@ -31,7 +31,7 @@ postaveni.html      trenažér postavení (jen prohlížeč; js/lineup-logic.js,
 zapis.html          trenažér zápisu: úlohy / vedení setu (jen prohlížeč; js/scoresheet-*.js)
 zkouska.html        zkouška: 30 otázek / 30 min / 80 % (js/exam.js, režim 'zkouska' v zacni_kolo)
 zebricek.html, ucet.html (Profil), ochrana-udaju.html, statistiky.html (jen přesměrování)
-css/style.css       všechny styly (vzhled „Svaz“), css/fonts.css + fonts/ (písma offline kvůli GDPR)
+css/style.css       všechny styly (vzhled „Aréna“ podle Apple HIG), css/fonts.css + fonts/ (písma offline kvůli GDPR)
 js/                 moduly (viz CODEMAP.md); js/config.js = Supabase URL + publishable klíč
 slovnicek/pojmy.json  slovníček pojmů (definice v pravidlech + bubliny)
 gesta/gesta.json    gesta jako data; animace/*.json situace jako data
@@ -110,6 +110,7 @@ Ve `private/testy/` (soukromé repo, knihovny nainstalované, `node_modules` ign
 - **Hry / Výuka (26. 10. 2026):** rozcestníky hry.html a vyuka.html, nová navigace. Kvíz rozdělený: kviz.html (Hry, denní výzva + náhodné kolo) a procvicovani.html (Výuka, dlaždice kategorií, režim kola `procvicovani`, RPC `prehled_kategorii`). Karta denní výzvy na úvodu (jen do odehrání) a v Hrách (js/daily-card.js). Testovací hráči: private/testovaci-hraci.sql (uživatel ho má spustit v Supabase). 
 - **Body a žebříčky (26. 10. 2026, větev `body-a-minihry`, NE na main):** menší ilustrace u otázek na PC, bodový systém (sql/01, 02, 07_hry.sql; žebříček celkem/týden/dnes a za hru; 1 bodované kolo hry za den), kvíz gest přes server s body, nová minihra Gesto naopak (gesto-naopak.html). Stav a odchylky: docs/bodovy-system.md. **Čeká na uživatele:** vyzkoušet, sloučit do main, spustit SQL 01, 02, 03, 05, 07. **Rotační sprint (27. 10.):** rotacni-sprint.html, js/rotation-logic.js + rotation-sprint.js, sql/08_rotace.sql (bez Edge Function). **Odpískej to! (27. 10.):** odpiskej.html, js/whistle-game.js, sql/09_odpiskej.sql + private/odpiskej.json → `node tools/seed-odpiskej.mjs` → private/seed-odpiskej.sql; situace zatím statické, **později nahradit animacemi Three.js** (docs/animace-poznamky.md). **Duely (27. 10.):** duel.html, js/duel.js (+ duel-page.js, duels-profile.js), sql/10_duely.sql; „Vyzvat kamaráda“ pod výsledkem her, Profil → Duely. **Další:** další minihry z docs/napady-hry-vyuka.md, bodovaný zápis.
 - **Výuka – balíčky (27. 10.):** 1) kurz po lekcích (kurz.html, SQL 01 + 02) hotový; 2) trénink podle role (role.html; postaveni.html?pohled=ref2, gesta.html?sada=carovi) hotový; 3) co je nového v pravidlech 2025–2028 (zmeny.html, zdroj: srovnání FIVB „Rules modification 2025–2028“) hotový. Všechny tři čekají na kontrolu rozhodčím. **Úvod (29. 10.):** blok „Trénink“ nahradila karta „Pokračuj“ (js/home-continue.js).
+- **Vzhled „Aréna“ (4. 12. 2026):** nový vzhled podle Apple Human Interface Guidelines 2026 (podrobnosti docs/historie.md). Na úvodu je denní výzva dvakrát (tlačítko v banneru + karta) – zvážit zjednodušení.
 - **Otevřené body:**
   - V budoucnu AI hledání „Zeptej se pravidel“ (Supabase Edge Function + Claude API) – uživatel chce, samostatný balíček.
   - Obrázky k otázkám `hriste` (zástupné rámečky): dodá uživatel, nebo nakreslíme SVG.

@@ -1,6 +1,9 @@
 /* =========================================================
-   Společné styly – mobile-first. Vzhled „Svaz“: klasická sportovní
-   webovka (tmavě modrá + červená, úzké velké nadpisy), ale s herními prvky.
+   Společné styly – mobile-first. Vzhled „Aréna“ (od 12/2026, podle Apple
+   Human Interface Guidelines 2026): tmavě modrá + červená a úzké písmo jako
+   sportovní grafika, světle modrá „hala“ s čarami hřiště v pozadí, karty bez
+   rámečků se stínem, navigace jako plovoucí sklo nad obsahem, dotykové
+   plochy min. 44 px, soustředné zaoblení (vnitřní roh = vnější − odsazení).
    Základní styly platí pro mobil, větší obrazovky řeší
    @media (min-width: ...) u jednotlivých sekcí.
 
@@ -41,20 +44,21 @@
 
 /* ---------- Barvy a rozměry (CSS proměnné) ---------- */
 :root {
-  --color-primary: #1a4fa0;       /* modrá – odkazy, vybraná odpověď */
-  --color-primary-dark: #0b2a5b;  /* tmavě modrá – hlavička, tabule, patička */
-  --color-accent: #d61f2c;        /* červená – hlavní tlačítka, proužky */
-  --color-accent-dark: #b01621;
+  --color-primary: #1d5bd6;       /* modrá – odkazy, tlačítka 2. úrovně */
+  --color-primary-dark: #0a1d3f;  /* tmavě modrá – hlavička, tabule, patička */
+  --color-accent: #e5233a;        /* červená – hlavní tlačítko, vybraná záložka */
+  --color-accent-dark: #c41730;
   --color-focus: #f59e0b;         /* obrys při ovládání klávesnicí */
   --color-gold: #c08a12;          /* odznaky */
   --color-on-dark: #ffffff;       /* text na tmavě modré */
   --color-on-dark-muted: #c9d4e8;
-  --color-accent-on-dark: #ff8a92; /* červená na tmavě modré (logo, úvod, tabule) – kontrast ≥ 4,5 : 1 */
-  --color-bg: #f2f4f7;
+  --color-accent-on-dark: #ff8a95; /* červená na tmavě modré (logo, úvod, tabule) – kontrast ≥ 4,5 : 1 */
+  --color-bg: #e2eaf7;            /* světle modrá „hala“ */
   --color-surface: #ffffff;       /* karty, panely */
-  --color-text: #111827;
-  --color-text-muted: #5d6676;
-  --color-border: #dfe3ea;
+  --color-fill: #e6eaf2;          /* šedomodrá výplň (tlačítka 2. úrovně, písmena odpovědí) */
+  --color-text: #0e1728;
+  --color-text-muted: #586377;
+  --color-border: #dbe1ea;
   --color-success: #15803d;
   --color-error: #b91c1c;
 
@@ -69,7 +73,16 @@
   --stage-top: #e8f0fb;
   --stage-bottom: #c9daf2;
 
-  --radius: 4px;
+  /* karty bez rámečků: místo čáry je odliší jemný stín */
+  --shadow: 0 1px 2px rgb(14 23 40 / 0.06), 0 6px 18px rgb(14 23 40 / 0.07);
+  --shadow-hover: 0 2px 4px rgb(14 23 40 / 0.08), 0 12px 28px rgb(14 23 40 / 0.12);
+  --glass-dark: rgb(10 22 48 / 0.82);   /* plovoucí lišta navigace */
+  /* čáry hřiště v pozadí stránky (SVG v data: URI – CSP img-src data: povoluje) */
+  --court-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 620' fill='none' stroke='%23c3d3ee' stroke-linecap='round'%3E%3Cg transform='rotate(-12 500 310)'%3E%3Crect x='50' y='85' width='900' height='450' stroke-width='7'/%3E%3Cline x1='500' y1='55' x2='500' y2='565' stroke-width='12'/%3E%3Cline x1='350' y1='85' x2='350' y2='535' stroke-width='5'/%3E%3Cline x1='650' y1='85' x2='650' y2='535' stroke-width='5'/%3E%3Cpath d='M350 85v-30M350 535v30M650 85v-30M650 535v30' stroke-width='5' stroke-dasharray='8 10'/%3E%3Ccircle cx='500' cy='45' r='9' stroke-width='5'/%3E%3Ccircle cx='500' cy='575' r='9' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E");
+
+  --radius: 16px;
+  --radius-lg: 22px;              /* velké karty; uvnitř nich prvky s menším rohem */
+  --radius-sm: 10px;
   --space: 1rem;
   --max-width: 62rem;
   --font: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -79,16 +92,21 @@
 /* Tmavý režim podle nastavení systému */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-primary: #8db4ff;
-    --color-primary-dark: #0b2a5b;
-    --color-accent: #e63340;
-    --color-accent-dark: #d61f2c;
+    --color-primary: #7fb0ff;
+    --color-primary-dark: #08142b;
+    --color-accent: #ff3b4f;
+    --color-accent-dark: #e5233a;
     --color-gold: #e3b341;
-    --color-bg: #0b1322;
-    --color-surface: #131d30;
-    --color-text: #e8edf5;
-    --color-text-muted: #9aa6ba;
-    --color-border: #263451;
+    --color-bg: #060d1c;
+    --color-surface: #101b31;
+    --color-fill: #1a2742;
+    --color-text: #eef2f9;
+    --color-text-muted: #9ba8bf;
+    --color-border: #22304d;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-hover: 0 8px 24px rgb(0 0 0 / 0.5);
+    --glass-dark: rgb(16 27 49 / 0.82);
+    --court-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 620' fill='none' stroke='%2314213d' stroke-linecap='round'%3E%3Cg transform='rotate(-12 500 310)'%3E%3Crect x='50' y='85' width='900' height='450' stroke-width='7'/%3E%3Cline x1='500' y1='55' x2='500' y2='565' stroke-width='12'/%3E%3Cline x1='350' y1='85' x2='350' y2='535' stroke-width='5'/%3E%3Cline x1='650' y1='85' x2='650' y2='535' stroke-width='5'/%3E%3Cpath d='M350 85v-30M350 535v30M650 85v-30M650 535v30' stroke-width='5' stroke-dasharray='8 10'/%3E%3Ccircle cx='500' cy='45' r='9' stroke-width='5'/%3E%3Ccircle cx='500' cy='575' r='9' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E");
     --color-success: #4ade80;
     --color-error: #f87171;
     --ref-net: #e2e8f0;
@@ -114,6 +132,26 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Čáry hřiště za obsahem: pevná vrstva (position: fixed místo
+   background-attachment: fixed, to Safari na iPhonu neumí) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--court-lines) no-repeat;
+  background-size: 175vw auto;
+  background-position: 45% 62%;
+}
+
+@media (min-width: 48rem) {
+  body::before {
+    background-size: min(95vw, 1250px) auto;
+    background-position: 50% 70%;
+  }
 }
 
 main {
@@ -145,30 +183,30 @@ h4 {
 h1 {
   margin: 0.5rem 0 1rem;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 7vw, 3rem);
+  font-size: clamp(2.4rem, 10vw, 3.2rem);
   font-weight: 800;
+  font-style: italic;   /* „v pohybu“ jako sportovní grafika */
   text-transform: uppercase;
   letter-spacing: 0.01em;
   line-height: 1;
 }
 
-/* h2 s červeným proužkem vlevo */
+/* h2 normálním písmem (ne verzálkami), vlevo malá červená tečka */
 h2 {
   display: flex;
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 }
 
 h2::before {
   content: "";
   flex: none;
-  align-self: stretch;
-  width: 5px;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
   background: var(--color-accent);
 }
 
@@ -217,7 +255,6 @@ h4 {
   z-index: 20;
   background: var(--color-primary-dark);
   color: var(--color-on-dark);
-  border-bottom: 4px solid var(--color-accent);
 }
 
 .site-header__inner {
@@ -239,6 +276,7 @@ h4 {
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 800;
+  font-style: italic;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -256,8 +294,9 @@ h4 {
   stroke-width: 1.8;
 }
 
-/* Navigace: na mobilu dolní lišta s ikonami (jako v aplikaci), na širší
-   obrazovce řádek v hlavičce. */
+/* Navigace: na mobilu plovoucí lišta z tmavého „skla“ nad obsahem (HIG:
+   Liquid Glass jen pro navigaci, obsah pod ní prosvítá), na širší obrazovce
+   řádek v hlavičce. */
 .nav-icon {
   flex: none;
   width: 1.45rem;
@@ -271,13 +310,17 @@ h4 {
 
 .main-nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: calc(0.6rem + env(safe-area-inset-bottom));
   z-index: 20;
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  padding: 0.3rem max(0.25rem, env(safe-area-inset-right)) calc(0.3rem + env(safe-area-inset-bottom)) max(0.25rem, env(safe-area-inset-left));
+  padding: 0.35rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 24px;
+  background: var(--glass-dark);
+  -webkit-backdrop-filter: saturate(160%) blur(22px);
+  backdrop-filter: saturate(160%) blur(22px);
+  box-shadow: 0 10px 30px rgb(6 13 28 / 0.35);
 }
 
 .main-nav ul {
@@ -293,37 +336,31 @@ h4 {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0.15rem;
+  min-height: 3.1rem;   /* dotyková plocha ≥ 44 px */
   padding: 0.3rem 0.1rem;
-  border-radius: var(--radius);
-  color: var(--color-text-muted);
+  border-radius: 18px;  /* lišta 24 px − odsazení 6 px (soustředné rohy) */
+  color: #b8c3d8;
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-decoration: none;
 }
 
 /* aktuální stránka (aria-current="page") nebo sekce, do které stránka patří
    (aria-current="true", např. kvíz v Hrách) – atribut čte i čtečka obrazovky */
 .main-nav a[aria-current] {
-  color: var(--color-text);
-}
-
-.main-nav a[aria-current]::before {
-  content: "";
-  position: absolute;
-  top: -0.3rem;
-  left: 22%;
-  right: 22%;
-  height: 3px;
+  color: #fff;
   background: var(--color-accent);
+  box-shadow: 0 2px 6px rgb(229 35 58 / 0.3);
 }
 
 /* místo pro dolní lištu, aby nezakryla konec stránky */
 body {
-  padding-bottom: calc(4.3rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(5.8rem + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 48rem) {
@@ -333,9 +370,10 @@ body {
 
   .main-nav {
     position: static;
-    padding: 0;
-    background: none;
-    border: 0;
+    padding: 0.25rem;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.06);
+    box-shadow: none;
   }
 
   .main-nav ul {
@@ -346,7 +384,9 @@ body {
   .main-nav a {
     flex-direction: row;
     gap: 0.4rem;
-    padding: 0.45rem 0.7rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 12px;
     color: var(--color-on-dark-muted);
     font-size: 1.02rem;
     letter-spacing: 0.06em;
@@ -354,66 +394,36 @@ body {
 
   .main-nav a:hover {
     color: var(--color-on-dark);
-    background: rgb(255 255 255 / 0.08);
+    background: rgb(255 255 255 / 0.1);
   }
 
-  .main-nav a[aria-current] {
-    color: var(--color-on-dark);
-  }
-
-  /* aktivní položka: bílá čára dole, na okraji hlavičky */
-  .main-nav a[aria-current]::before {
-    top: auto;
-    bottom: calc(-0.7rem - 4px);
-    left: 0.7rem;
-    right: 0.7rem;
-    height: 4px;
-    background: #fff;
+  .main-nav a[aria-current]:hover {
+    background: var(--color-accent);
   }
 
   .nav-icon {
     width: 1.1rem;
     height: 1.1rem;
   }
-
-  /* proužek pro najetí myší (vysune se ze středu, viz animace níže) */
-  .main-nav a::after {
-    content: "";
-    position: absolute;
-    bottom: calc(-0.7rem - 4px);
-    left: 0.7rem;
-    right: 0.7rem;
-    height: 4px;
-    background: rgb(255 255 255 / 0.45);
-    transform: scaleX(0);
-  }
-
-  .main-nav a:hover::after {
-    transform: scaleX(1);
-  }
 }
 
 /* ---------- Animace navigace ----------
    Jen když uživatel nemá v systému zapnutý omezený pohyb. Krátké a jemné:
-   aktuální položka se „rozsvítí“ při načtení stránky, ťuknutí stlačí tlačítko,
+   ikona aktuální položky poskočí při načtení stránky, ťuknutí stlačí tlačítko,
    najetí myší rozpohybuje ikonu (každá trochu jinak). */
 @media (prefers-reduced-motion: no-preference) {
   .main-nav a {
     transition: color 0.2s, background-color 0.2s, transform 0.12s ease-out;
   }
 
+  /* vybraná záložka se při načtení stránky „nalije“ */
+  .main-nav a[aria-current] {
+    animation: nav-pill-in 0.35s ease-out both;
+  }
+
   /* stisk: tlačítko se na okamžik zmáčkne */
   .main-nav a:active {
     transform: scale(0.92);
-  }
-
-  .main-nav a::after {
-    transition: transform 0.25s ease-out;
-  }
-
-  /* aktuální stránka: proužek vyroste ze středu, ikona poskočí */
-  .main-nav a[aria-current]::before {
-    animation: nav-bar-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
 
   .main-nav a[aria-current] .nav-icon {
@@ -441,9 +451,8 @@ body {
   }
 }
 
-@keyframes nav-bar-in {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+@keyframes nav-pill-in {
+  from { background-color: transparent; box-shadow: none; }
 }
 
 @keyframes nav-pop {
@@ -491,8 +500,8 @@ body {
 /* ---------- Komponenty ---------- */
 .card {
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
   padding: var(--space);
 }
 
@@ -500,30 +509,36 @@ body {
   margin-top: 0;
 }
 
+/* hlavní tlačítko: jedno na obrazovce, červené; výška ≥ 44 px */
 .button {
-  display: inline-block;
-  padding: 0.7rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
   border: none;
-  border-radius: 3px;
-  background: var(--color-accent);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f0364c, var(--color-accent-dark));
+  box-shadow: 0 4px 14px rgb(229 35 58 / 0.32);
   color: #fff;
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.2;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s, transform 0.1s;
 }
 
 .button:hover {
-  background: var(--color-accent-dark);
+  background: linear-gradient(180deg, var(--color-accent), #a81228);
 }
 
+/* stisk: tlačítko se trochu zmenší (HIG: vždy viditelná zpětná vazba) */
 .button:active {
-  transform: translateY(1px);
+  transform: scale(0.97);
 }
 
 .button:disabled {
@@ -531,21 +546,22 @@ body {
   cursor: wait;
 }
 
+/* 2. úroveň: stejná velikost, tlumený styl (HIG: hierarchie stylem, ne velikostí) */
 .button--secondary {
-  background: transparent;
+  background: var(--color-fill);
   color: var(--color-primary);
-  box-shadow: inset 0 0 0 2px var(--color-primary);
+  box-shadow: none;
 }
 
 .button--secondary:hover {
-  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  background: color-mix(in srgb, var(--color-fill) 85%, var(--color-primary));
 }
 
 /* tlačítko na tmavě modrém podkladu (banner na úvodu) */
 .button--light {
-  background: transparent;
+  background: rgb(255 255 255 / 0.12);
   color: #fff;
-  box-shadow: inset 0 0 0 2px #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
 }
 
 .button--light:hover {
@@ -596,9 +612,10 @@ input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
 select {
   width: 100%;
   max-width: 24rem;
+  min-height: 3rem;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius) / 2);
+  border-radius: 12px;
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
@@ -637,6 +654,7 @@ select {
 
 .button--danger {
   background: var(--color-error);
+  box-shadow: none;
 }
 
 .button--danger:hover {
@@ -727,9 +745,9 @@ main.narrow {
 progress {
   appearance: none;
   width: 100%;
-  height: 0.4rem;
+  height: 0.45rem;
   border: none;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--color-border);
   overflow: hidden;
 }
@@ -740,6 +758,7 @@ progress::-webkit-progress-bar {
 
 progress::-webkit-progress-value {
   background: var(--color-accent);
+  border-radius: 999px;
 }
 
 progress::-moz-progress-bar {
@@ -758,9 +777,10 @@ progress::-moz-progress-bar {
   gap: 0.5rem;
   margin: calc(-1 * var(--space)) calc(-1 * var(--space)) 0;
   padding: 0.8rem var(--space);
-  border-radius: var(--radius) var(--radius) 0 0;
-  border-bottom: 4px solid var(--color-accent);
-  background: var(--color-primary-dark);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(229 35 58 / 0.35), transparent 50%),
+    linear-gradient(160deg, #163d82, var(--color-primary-dark));
   color: var(--color-on-dark);
 }
 
@@ -815,6 +835,8 @@ progress::-moz-progress-bar {
 }
 
 .answers {
+  display: grid;
+  gap: 0.55rem;
   border: none;
   margin: 0;
   padding: 0;
@@ -825,21 +847,23 @@ progress::-moz-progress-bar {
   margin-bottom: 0.5rem;
 }
 
-/* Odpověď = celý řádek je klikací (label obaluje radio) */
+/* Odpověď = celý řádek je klikací (label obaluje radio); roh 14 px venku,
+   9 px u písmene (soustředné rohy) */
 .answer {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.75rem;
-  padding: 0.7rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 0.85rem 0.6rem 0.6rem;
   border: 2px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: 14px;
   background: var(--color-surface);
   cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s;
 }
 
 .answer:hover {
-  border-color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-border));
 }
 
 /* Radio necháme v DOM kvůli klávesnici, jen ho vizuálně schováme */
@@ -852,11 +876,10 @@ progress::-moz-progress-bar {
   flex: none;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 3px;
-  background: var(--color-bg);
-  border: 2px solid var(--color-border);
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 9px;
+  background: var(--color-fill);
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 800;
@@ -864,13 +887,12 @@ progress::-moz-progress-bar {
 
 /* :has() – styluje label podle stavu radia uvnitř */
 .answer:has(input:checked) {
-  border-color: var(--color-primary);
-  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
 }
 
 .answer:has(input:checked) .answer__key {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  background: var(--color-accent);
   color: #fff;
 }
 
@@ -898,7 +920,6 @@ progress::-moz-progress-bar {
 .answers .answer.answer--correct .answer__key,
 .answers .answer.answer--wrong .answer__key {
   color: #fff;
-  border-color: transparent;
 }
 
 .answers .answer.answer--correct .answer__key {
@@ -2020,16 +2041,16 @@ main.app-page .reverse-option .gesture .anim__controls,
   display: inline-flex;
   gap: 0.25rem;
   padding: 0.25rem;
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-fill);
   margin-bottom: var(--space);
 }
 
 .tab {
+  min-height: 2.75rem;
   padding: 0.45rem 1rem;
   border: none;
-  border-radius: 3px;
+  border-radius: 10px;
   background: transparent;
   color: var(--color-text);
   font-family: var(--font-display);
@@ -2043,20 +2064,23 @@ main.app-page .reverse-option .gesture .anim__controls,
 .tab[aria-selected="true"] {
   background: var(--color-primary-dark);
   color: #fff;
-  box-shadow: inset 0 -3px 0 var(--color-accent);
+  box-shadow: 0 3px 10px rgb(10 29 63 / 0.3);
 }
 
 /* ---------- Denní výzva (karta v kvízu, na úvodu a v Hrách) ---------- */
-/* tmavě modrý banner s červeným okrajem – hlavní akce dne */
+/* tmavě modrá „zápasová“ karta s červenou září – hlavní akce dne */
 .daily-card {
-  border: 0;
-  border-left: 6px solid var(--color-accent);
-  background: var(--color-primary-dark);
+  background:
+    radial-gradient(circle at 100% 0%, rgb(229 35 58 / 0.55), transparent 55%),
+    linear-gradient(160deg, #163d82, var(--color-primary-dark));
+  box-shadow: 0 10px 28px rgb(10 29 63 / 0.28);
   color: var(--color-on-dark);
 }
 
 .daily-card h2 {
   color: var(--color-on-dark);
+  font-style: italic;
+  text-transform: uppercase;
 }
 
 .daily-card h2::before {
@@ -2080,7 +2104,8 @@ main.app-page .reverse-option .gesture .anim__controls,
   width: 100%;
   border-collapse: collapse;
   background: var(--color-surface);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 
@@ -3077,14 +3102,16 @@ main.home {
   padding: var(--space);
 }
 
-/* banner: tmavě modrý, šikmý spodní okraj, v pozadí čáry hřiště */
+/* banner: tmavě modrý s červenou září, zaoblený spodek, v pozadí čáry hřiště */
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 2.25rem 0 4.5rem;
+  padding: 2.25rem 0 2.75rem;
   color: var(--color-on-dark);
-  background: linear-gradient(160deg, #143f7a, var(--color-primary-dark) 70%);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 0 100%);
+  border-radius: 0 0 32px 32px;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(229 35 58 / 0.35), transparent 45%),
+    linear-gradient(160deg, #163d82, var(--color-primary-dark) 70%);
 }
 
 .hero__inner {
@@ -3108,7 +3135,7 @@ main.home {
 .hero h1 {
   margin: 0;
   color: var(--color-on-dark);
-  font-size: clamp(3rem, 13vw, 5rem);
+  font-size: clamp(3rem, 14vw, 5.2rem);
   line-height: 0.92;
 }
 
@@ -3125,7 +3152,7 @@ main.home {
   right: -5rem;
   width: 28rem;
   max-width: none;
-  opacity: 0.15;
+  opacity: 0.18;
   transform: translateY(-50%) rotate(-8deg);
   pointer-events: none;
 }
@@ -3174,7 +3201,7 @@ main.hub h1 {
 
 .soon-list li {
   padding: 0.6rem 0.9rem;
-  border: 1px dashed var(--color-border);
+  border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
   border-radius: var(--radius);
   color: var(--color-text-muted);
 }
@@ -3198,7 +3225,7 @@ main.hub h1 {
 .practice-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 @media (min-width: 40em) {
@@ -3213,19 +3240,21 @@ main.hub h1 {
   gap: 0.35rem;
   align-content: start;
   min-width: 0;
-  padding: 0.7rem 0.8rem;
+  min-height: 5.4rem;
+  padding: 0.9rem;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: box-shadow 0.15s, transform 0.15s;
 }
 
 .practice-tile:hover:not(:disabled) {
-  border-color: var(--color-primary);
+  box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
 }
 
@@ -3237,8 +3266,9 @@ main.hub h1 {
 /* mix přes celou šířku mřížky – je to jiná volba než jedna kategorie */
 .practice-tile--mix {
   grid-column: 1 / -1;
-  background: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
+  background:
+    radial-gradient(circle at 100% 0%, rgb(229 35 58 / 0.45), transparent 55%),
+    linear-gradient(160deg, #163d82, var(--color-primary-dark));
   color: var(--color-on-dark);
 }
 
@@ -3254,10 +3284,8 @@ main.hub h1 {
 
 .practice-tile__name {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
   line-height: 1.15;
 }
 
@@ -3298,32 +3326,45 @@ main.hub h1 {
 /* rozcestník jako seznam článků: štítek, titulek, krátký text */
 .news-list {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .news {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  overflow: hidden;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: box-shadow 0.15s, transform 0.15s;
 }
 
 .news:hover {
-  border-color: var(--color-primary);
+  box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
 }
 
+/* ikona hry: každá hra má svou barvu (jako ikony aplikací); roh karty 22 px
+   − odsazení ≈ 14 px (soustředné rohy) */
 .news__thumb {
   display: grid;
   place-items: center;
-  background: var(--color-primary-dark);
-  color: var(--color-on-dark);
+  align-self: stretch;
+  width: 4rem;
+  min-height: 4rem;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #2563eb, #1e3a8a);
+  color: #fff;
 }
+
+.news:nth-child(5n + 2) .news__thumb { background: linear-gradient(160deg, #8b5cf6, #5b21b6); }
+.news:nth-child(5n + 3) .news__thumb { background: linear-gradient(160deg, #10b981, #047857); }
+.news:nth-child(5n + 4) .news__thumb { background: linear-gradient(160deg, #f59e0b, #c2410c); }
+.news:nth-child(5n + 5) .news__thumb { background: linear-gradient(160deg, #f43f5e, #9f1239); }
 
 .news__thumb .nav-icon {
   width: 2rem;
@@ -3333,12 +3374,11 @@ main.hub h1 {
 .news__body {
   display: grid;
   gap: 0.15rem;
-  padding: 0.75rem 0.9rem;
 }
 
 .news__label {
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -3346,7 +3386,7 @@ main.hub h1 {
 }
 
 .news__title {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -3360,7 +3400,7 @@ main.hub h1 {
 .news__status {
   justify-self: start;
   margin-top: 0.25rem;
-  padding: 0.1rem 0.5rem;
+  padding: 0.15rem 0.6rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
   color: var(--color-accent);
@@ -3382,8 +3422,8 @@ main.hub h1 {
   gap: 0.75rem;
   padding: 0.75rem 1rem;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
 
 .points-summary__list {
@@ -4611,13 +4651,13 @@ main.hub h1 {
   position: relative;
   display: grid;
   gap: 0.15rem;
+  min-height: 3rem;
   padding: 0.65rem 2.2rem 0.65rem 0.8rem;
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-accent);
   border-radius: var(--radius);
+  background: var(--color-fill);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: background-color 0.15s;
 }
 
 .continue-item::after {
@@ -4632,8 +4672,7 @@ main.hub h1 {
 }
 
 .continue-item:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--color-fill) 85%, var(--color-primary));
 }
 
 .continue-item__title {
@@ -4647,4 +4686,24 @@ main.hub h1 {
 
 .continue-card p {
   margin: 0;
+}
+
+/* ---------- Systémová nastavení přístupnosti (HIG Accessibility) ---------- */
+/* Omezit průhlednost: sklo navigace nahradit plnou barvou */
+@media (prefers-reduced-transparency: reduce) {
+  .main-nav {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--color-primary-dark);
+  }
+}
+
+/* Vyšší kontrast: karty místo stínu dostanou obrys */
+@media (prefers-contrast: more) {
+  .card,
+  .news,
+  .practice-tile {
+    box-shadow: none;
+    border: 2px solid var(--color-text);
+  }
 }
